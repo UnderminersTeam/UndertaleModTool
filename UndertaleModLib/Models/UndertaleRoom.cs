@@ -552,7 +552,7 @@ public class UndertaleRoom : UndertaleNamedResource, IProjectAsset, INotifyPrope
     /// </summary>
     /// <param name="calculateGridWidth">Whether to calculate the room grid width.</param>
     /// <param name="calculateGridHeight">Whether to calculate the room grid height.</param>
-    public void SetupRoom(bool calculateGridDimensions = true)
+    public void SetupRoom(bool calculateGridWidth = true, bool calculateGridHeight = true)
     {
         foreach (Layer layer in Layers)
         {
@@ -563,35 +563,70 @@ public class UndertaleRoom : UndertaleNamedResource, IProjectAsset, INotifyPrope
 
             layer.ParentRoom = this;
 
-            if (!calculateGridDimensions)
+            if (!calculateGridWidth && !calculateGridHeight)
             {
                 continue;
             }
 
-            // default value in GMS2 IDE
-            layer.AssumedGridWidth = 32;
-            layer.AssumedGridHeight = 32;
+            // 32 is the default value in GMS2 IDE
+            if (calculateGridWidth)
+            {
+                layer.AssumedGridWidth = 32;
+            }
+            
+            if (calculateGridHeight)
+            {
+                layer.AssumedGridHeight = 32;
+            }
             
             if (layer.LayerType == LayerType.Tiles && layer.TilesData?.Background is not null)
             {
                 // use the tile width and height
-                layer.AssumedGridWidth = layer.TilesData.Background.GMS2TileWidth;
-                layer.AssumedGridHeight = layer.TilesData.Background.GMS2TileHeight;
+                if (calculateGridWidth)
+                {
+                    layer.AssumedGridWidth = layer.TilesData.Background.GMS2TileWidth;
+                }
+                if (calculateGridHeight)
+                {
+                    layer.AssumedGridHeight = layer.TilesData.Background.GMS2TileHeight;
+                }
             }
             else if (layer.LayerType == LayerType.Assets && layer.AssetsData is not null)
             {
                 IEnumerable<(int x, int y)> positions = layer.AssetsData?.GetAllPositions();
                 var (w, h) = InferGridFromPositions(positions);
-                layer.AssumedGridWidth = w;
-                layer.AssumedGridHeight = h;
+                if (calculateGridWidth)
+                {
+                    layer.AssumedGridWidth = w;
+                }
+                if (calculateGridHeight)
+                {
+                    layer.AssumedGridHeight = h;
+                }
             }
             else if (layer.LayerType == LayerType.Instances && layer.InstancesData?.Instances is not null)
             {
                 IEnumerable<(int x, int y)> positions = layer.InstancesData.Instances.Select(i => (i.X, i.Y));
                 var (w, h) = InferGridFromPositions(positions);
-                layer.AssumedGridWidth = w;
-                layer.AssumedGridHeight = h;
+                if (calculateGridWidth)
+                {
+                    layer.AssumedGridWidth = w;
+                }
+                if (calculateGridHeight)
+                {
+                    layer.AssumedGridHeight = h;
+                }
             }
+        }
+        
+        foreach (Background bgnd in Backgrounds)
+        {
+            bgnd.ParentRoom = this;
+        }
+
+        if (!calculateGridWidth && !calculateGridHeight)
+        {
+            return;
         }
         
         // combine layers with tiles, instances, and assets
@@ -600,33 +635,46 @@ public class UndertaleRoom : UndertaleNamedResource, IProjectAsset, INotifyPrope
             (l.LayerType == LayerType.Instances && l.InstancesData?.Instances?.Count > 0) ||
             (l.LayerType == LayerType.Assets && l.AssetsData?.GetAllPositions().Any() == true)
         )).ToList();
-        
-        foreach (Background bgnd in Backgrounds)
-        {
-            bgnd.ParentRoom = this;
-        }
 
-        if (!calculateGridDimensions)
-        {
-            return;
-        }
-        
         if (activeLayers.Count > 0)
         {
-            // find the most common pair
-            var mostCommonGrid = activeLayers
-                .GroupBy(l => (l.AssumedGridWidth, l.AssumedGridHeight))
-                .MaxBy(group => group.Count())!
-                .Key;
-            
-            AssumedGridWidth = mostCommonGrid.AssumedGridWidth;
-            AssumedGridHeight = mostCommonGrid.AssumedGridHeight;
+            if (calculateGridWidth && calculateGridHeight)
+            {
+                // find the most common pair
+                var mostCommonGrid = activeLayers
+                    .GroupBy(l => (l.AssumedGridWidth, l.AssumedGridHeight))
+                    .MaxBy(group => group.Count())!
+                    .Key;
+
+                AssumedGridWidth = mostCommonGrid.AssumedGridWidth;
+                AssumedGridHeight = mostCommonGrid.AssumedGridHeight;
+            }
+            else if (calculateGridWidth)
+            {
+                AssumedGridWidth = activeLayers
+                    .GroupBy(l => l.AssumedGridWidth)
+                    .MaxBy(group => group.Count())!
+                    .Key;
+            }
+            else if (calculateGridHeight)
+            {
+                AssumedGridHeight = activeLayers
+                    .GroupBy(l => l.AssumedGridHeight)
+                    .MaxBy(group => group.Count())!
+                    .Key;
+            }
         }
         else
         {
             // default
-            AssumedGridWidth = 32;
-            AssumedGridHeight = 32;
+            if (calculateGridWidth)
+            {
+                AssumedGridWidth = 32;
+            }
+            if (calculateGridHeight)
+            {
+                AssumedGridHeight = 32;
+            }
         }
     }
 
