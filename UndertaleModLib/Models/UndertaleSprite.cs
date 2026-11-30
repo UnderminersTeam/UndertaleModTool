@@ -782,9 +782,16 @@ public class UndertaleSprite : UndertaleNamedResource, IProjectAsset, PrePaddedO
     /// <summary>
     /// In case <see cref="V2Sequence"/> is null, we can optionally generate a sequence to use.
     /// </summary>
-    public UndertaleSequence GenerateSequence(UndertaleSprite sprite)
+    public UndertaleSequence? GenerateSequence(UndertaleSprite sprite, UndertaleData undertaleData)
     {
         sprite ??= this;
+
+        // sequences only exist in GMS2.3+, this could be checked during serialization
+        // but I feel like it may cause confusion to people working on files under version 2.3+.
+        if (!undertaleData.IsVersionAtLeast(2, 3))
+        {
+            return null;
+        }
 
         // create the keyframes list
         UndertaleSequence.SpriteFramesKeyframes spriteFrames = new()
