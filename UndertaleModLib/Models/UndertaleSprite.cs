@@ -778,7 +778,93 @@ public class UndertaleSprite : UndertaleNamedResource, IProjectAsset, PrePaddedO
             ReadMaskData(reader);
         }
     }
+    
+    /// <summary>
+    /// In case <see cref="V2Sequence"/> is null, we can optionally generate a sequence to use.
+    /// </summary>
+    public UndertaleSequence? GenerateSequence(UndertaleSprite sprite, UndertaleData undertaleData)
+    {
+        sprite ??= this;
 
+        // sequences only exist in GMS2.3+, this could be checked during serialization
+        // but I feel like it may cause confusion to people working on files under version 2.3+.
+        if (!undertaleData.IsVersionAtLeast(2, 3))
+        {
+            return null;
+        }
+
+        // create the keyframes list
+        UndertaleSequence.SpriteFramesKeyframes spriteFrames = new()
+        {
+            List = new UndertaleSimpleList<UndertaleSequence.Keyframe<UndertaleSequence.SpriteFramesKeyframes.Data>>()
+        };
+        
+        // generate keyframe data
+        for (int i = 0; i < sprite.Textures.Count; i++)
+        {
+            // create the channel
+            UndertaleSequence.Keyframe<UndertaleSequence.SpriteFramesKeyframes.Data>.KeyframeChannel channel = new()
+            {
+                Channel = 0,
+                Value = new UndertaleSequence.SpriteFramesKeyframes.Data()
+                {
+                    Value = i
+                }
+            };
+            
+            // create the keyframe
+            UndertaleSequence.Keyframe<UndertaleSequence.SpriteFramesKeyframes.Data> keyframe = new()
+            {
+                Key = i,
+                Length = 1f,
+                Stretch = false,
+                Disabled = false,
+                // since this sprite is default it only has one channel.
+                Channels = new UndertaleSimpleList<UndertaleSequence.Keyframe<UndertaleSequence.SpriteFramesKeyframes.Data>.KeyframeChannel>()
+                {
+                    channel
+                }
+            };
+
+            spriteFrames.List.Add(keyframe);
+        }
+
+        UndertaleSequence sequence = new()
+        {
+            Name = sprite.Name,
+            BroadcastMessages = new(),
+            FunctionIDs = new(),
+            Moments = new(),
+            Playback = UndertaleSequence.PlaybackType.Loop,
+            PlaybackSpeed = sprite.GMS2PlaybackSpeed,
+            PlaybackSpeedType = sprite.GMS2PlaybackSpeedType,
+            Volume = 1f,
+            OriginX = sprite.OriginX,
+            OriginY = sprite.OriginY,
+            Length = sprite.Textures.Count,
+            Width = sprite.Width,
+            Height = sprite.Height,
+            
+            // one sprite frames track
+            Tracks = new()
+            {
+                new UndertaleSequence.Track()
+                {
+                    ModelName = new UndertaleString("GMSpriteFramesTrack"),
+                    Name = new UndertaleString("frames"),
+                    BuiltinName = 0,
+                    Traits = UndertaleSequence.Track.TrackTraits.None,
+                    IsCreationTrack = false,
+                    Tags = new(),
+                    Tracks = new(),
+                    Keyframes = spriteFrames
+                }
+            }
+        };
+
+        return sequence;
+    }
+    
     /// <inheritdoc cref="UndertaleObject.UnserializeChildObjectCount(UndertaleReader)"/>
     public static uint UnserializeChildObjectCount(UndertaleReader reader)
     {
