@@ -508,7 +508,7 @@ public class UndertaleRoom : UndertaleNamedResource, IProjectAsset, INotifyPrope
     {
         const float SNAP_THRESHOLD = 0.80f; // 80%
         // common values for room grid sizes
-        int[] gridCandidates = [ 64, 48, 32, 24, 16, 8 ];
+        int[] gridCandidates = [ 64, 48, 40, 32, 24, 20, 16, 10, 8 ];
         
         var posList = positions as List<(int x, int y)> ?? positions.ToList();
         int totalCount = posList.Count;
@@ -660,6 +660,34 @@ public class UndertaleRoom : UndertaleNamedResource, IProjectAsset, INotifyPrope
             {
                 AssumedGridHeight = activeLayers
                     .GroupBy(l => l.AssumedGridHeight)
+                    .MaxBy(group => group.Count())!
+                    .Key;
+            }
+        }
+        else if (Tiles.Count > 0)
+        {
+            // GMS1 fallback
+            if (calculateGridWidth && calculateGridHeight)
+            {
+                var mostCommonTile = Tiles
+                    .GroupBy(t => (t.Width, t.Height))
+                    .MaxBy(group => group.Count())!
+                    .Key;
+
+                AssumedGridWidth = (int)mostCommonTile.Width;
+                AssumedGridHeight = (int)mostCommonTile.Height;
+            }
+            else if (calculateGridWidth)
+            {
+                AssumedGridWidth = (int)Tiles
+                    .GroupBy(t => t.Width)
+                    .MaxBy(group => group.Count())!
+                    .Key;
+            }
+            else if (calculateGridHeight)
+            {
+                AssumedGridHeight = (int)Tiles
+                    .GroupBy(t => t.Height)
                     .MaxBy(group => group.Count())!
                     .Key;
             }
