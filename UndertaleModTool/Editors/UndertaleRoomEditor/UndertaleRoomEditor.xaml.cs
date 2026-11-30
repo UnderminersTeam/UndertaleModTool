@@ -91,7 +91,7 @@ namespace UndertaleModTool
         {
             // Filter out tool-specific attributes...
             if (sender is UndertaleRoom &&
-                e.PropertyName is nameof(UndertaleRoom.GridWidth) or nameof(UndertaleRoom.GridHeight) or
+                e.PropertyName is nameof(UndertaleRoom.AssumedGridWidth) or nameof(UndertaleRoom.AssumedGridHeight) or
                                   nameof(UndertaleRoom.GridThicknessPx))
             {
                 return;
@@ -370,8 +370,8 @@ namespace UndertaleModTool
 
         private Point GetGridMouseCoordinates(Point mousePos, UndertaleRoom room)
         {
-            int gridWidth = Math.Max(Convert.ToInt32(room.GridWidth), 1);
-            int gridHeight = Math.Max(Convert.ToInt32(room.GridHeight), 1);
+            int gridWidth = Math.Max(Convert.ToInt32(room.AssumedGridWidth), 1);
+            int gridHeight = Math.Max(Convert.ToInt32(room.AssumedGridHeight), 1);
 
             if (Keyboard.Modifiers.HasFlag(ModifierKeys.Control))
             {
@@ -858,8 +858,8 @@ namespace UndertaleModTool
                 int tgtX = (int)(mousePos.X - hotpointX);
                 int tgtY = (int)(mousePos.Y - hotpointY);
                 var modifierValue = 1;
-                int gridWidth = Math.Max(Convert.ToInt32(room.GridWidth), 1);
-                int gridHeight = Math.Max(Convert.ToInt32(room.GridHeight), 1);
+                int gridWidth = Math.Max(Convert.ToInt32(room.AssumedGridWidth), 1);
+                int gridHeight = Math.Max(Convert.ToInt32(room.AssumedGridHeight), 1);
 
                 if (Keyboard.Modifiers.HasFlag(ModifierKeys.Control))
                 {
@@ -986,8 +986,8 @@ namespace UndertaleModTool
             scaleOriginY = gridMouseCoordinates.Y;
             clickedTile.SourceX = (int)gridMouseCoordinates.X;
             clickedTile.SourceY = (int)gridMouseCoordinates.Y;
-            clickedTile.Width = (uint)room.GridWidth;
-            clickedTile.Height = (uint)room.GridHeight;
+            clickedTile.Width = (uint)room.AssumedGridWidth;
+            clickedTile.Height = (uint)room.AssumedGridHeight;
         }
 
         private void RectangleTile_MouseMove(object sender, MouseEventArgs e)
@@ -1008,8 +1008,8 @@ namespace UndertaleModTool
             {
                 double differenceX = gridMouseCoordinates.X - scaleOriginX;
                 double differenceY = gridMouseCoordinates.Y - scaleOriginY;
-                clickedTile.Width = (uint)Math.Clamp(Math.Abs(differenceX), 0, clickedTile.Tpag.BoundingWidth) + (uint)room.GridWidth;
-                clickedTile.Height = (uint)Math.Clamp(Math.Abs(differenceY), 0, clickedTile.Tpag.BoundingHeight) + (uint)room.GridHeight;
+                clickedTile.Width = (uint)Math.Clamp(Math.Abs(differenceX), 0, clickedTile.Tpag.BoundingWidth) + (uint)room.AssumedGridWidth;
+                clickedTile.Height = (uint)Math.Clamp(Math.Abs(differenceY), 0, clickedTile.Tpag.BoundingHeight) + (uint)room.AssumedGridHeight;
 
                 if (differenceX < 0)
                     clickedTile.SourceX = (int)gridMouseCoordinates.X;
@@ -1296,8 +1296,8 @@ namespace UndertaleModTool
 
                     OnAssetUpdated();
 
-                    var gridWidth = room.GridWidth;
-                    var gridHeight = room.GridHeight;
+                    var gridWidth = room.AssumedGridWidth;
+                    var gridHeight = room.AssumedGridHeight;
                     GameObject obj = new()
                     {
                         // Snap position to grid
@@ -1530,8 +1530,8 @@ namespace UndertaleModTool
                 Point mousePos = roomCanvas.IsMouseOver ? Mouse.GetPosition(roomCanvas) : new();
                 if (!shiftPressed)
                 {
-                    int gridWidth = Math.Max(Convert.ToInt32(room.GridWidth), 1);
-                    int gridHeight = Math.Max(Convert.ToInt32(room.GridHeight), 1);
+                    int gridWidth = Math.Max(Convert.ToInt32(room.AssumedGridWidth), 1);
+                    int gridHeight = Math.Max(Convert.ToInt32(room.AssumedGridHeight), 1);
                     mousePos = new Point(Math.Floor(mousePos.X / gridWidth) * gridWidth, Math.Floor(mousePos.Y / gridHeight) * gridHeight);
                 }
                 UndertaleObject newObj = AddObjectCopy(room, layer, copied, true, -1, mousePos);
@@ -2286,9 +2286,9 @@ namespace UndertaleModTool
         public static void SetupRoomWithGrids(UndertaleRoom room)
         {
             if (Settings.Instance.GridWidthEnabled)
-                room.GridWidth = Settings.Instance.GlobalGridWidth;
+                room.AssumedGridWidth = Settings.Instance.GlobalGridWidth;
             if (Settings.Instance.GridHeightEnabled)
-                room.GridHeight = Settings.Instance.GlobalGridHeight;
+                room.AssumedGridHeight = Settings.Instance.GlobalGridHeight;
 
             // SetupRoom already overrides GridWidth and GridHeight if the global setting is disabled, but does
             // not do that for the thickness. Hence why we're overriding it here manually to the default value should

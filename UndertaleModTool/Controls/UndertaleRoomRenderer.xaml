@@ -86,8 +86,8 @@
                             <DrawingBrush TileMode="Tile" ViewportUnits="Absolute">
                                 <DrawingBrush.Viewport>
                                     <MultiBinding Converter="{StaticResource GridConverter}">
-                                        <Binding Path="GridWidth" Mode="OneTime"/>
-                                        <Binding Path="GridHeight" Mode="OneTime"/>
+                                        <Binding Path="AssumedGridWidth" Mode="OneTime"/>
+                                        <Binding Path="AssumedGridHeight" Mode="OneTime"/>
                                     </MultiBinding>
                                 </DrawingBrush.Viewport>
                                 <DrawingBrush.Drawing>
@@ -96,8 +96,8 @@
                                             <RectangleGeometry>
                                                 <RectangleGeometry.Rect>
                                                     <MultiBinding Converter="{StaticResource GridConverter}">
-                                                        <Binding Path="GridWidth" Mode="OneTime"/>
-                                                        <Binding Path="GridHeight" Mode="OneTime"/>
+                                                        <Binding Path="AssumedGridWidth" Mode="OneTime"/>
+                                                        <Binding Path="AssumedGridHeight" Mode="OneTime"/>
                                                     </MultiBinding>
                                                 </RectangleGeometry.Rect>
                                             </RectangleGeometry>
@@ -116,8 +116,8 @@
                             <DrawingBrush TileMode="Tile" ViewportUnits="Absolute">
                                 <DrawingBrush.Viewport>
                                     <MultiBinding Converter="{StaticResource GridConverter}">
-                                        <Binding Path="GridWidth" Mode="OneTime"/>
-                                        <Binding Path="GridHeight" Mode="OneTime"/>
+                                        <Binding Path="AssumedGridWidth" Mode="OneTime"/>
+                                        <Binding Path="AssumedGridHeight" Mode="OneTime"/>
                                     </MultiBinding>
                                 </DrawingBrush.Viewport>
                                 <DrawingBrush.Drawing>
@@ -126,8 +126,8 @@
                                             <RectangleGeometry>
                                                 <RectangleGeometry.Rect>
                                                     <MultiBinding Converter="{StaticResource GridConverter}">
-                                                        <Binding Path="GridWidth" Mode="OneTime"/>
-                                                        <Binding Path="GridHeight" Mode="OneTime"/>
+                                                        <Binding Path="AssumedGridWidth" Mode="OneTime"/>
+                                                        <Binding Path="AssumedGridHeight" Mode="OneTime"/>
                                                     </MultiBinding>
                                                 </RectangleGeometry.Rect>
                                             </RectangleGeometry>
