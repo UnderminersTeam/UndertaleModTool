@@ -19,7 +19,7 @@ using UndertaleModLib.Scripting;
 using ImageMagick;
 
 EnsureDataLoaded();
-
+bool padded = ScriptQuestion("Export sprite GIFs with padding?");
 string folder = PromptChooseDirectory();
 if (folder is null)
 {
@@ -119,6 +119,8 @@ void ExtractSprite(UndertaleSprite sprite, string folder, TextureWorker worker)
     {
         return;
     }
-    gif.Optimize();
+    if (!padded) {
+        gif.Optimize();
+    }
     gif.Write(Path.Join(folder, sprite.Name.Content + ".gif"));
 }
