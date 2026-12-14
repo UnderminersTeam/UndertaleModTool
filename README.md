@@ -24,6 +24,8 @@ As of writing, there is no official method of running UndertaleModTool's GUI on 
 - Use the CLI (command-line interface) version of the tool. This means there's no graphical interface, but it can be useful for automation and quick tasks.
 - Use a work-in-progress port of the GUI to a cross-platform framework, such as the one [currently available here](https://github.com/UnderminersTeam/UndertaleModTool/pull/2126). As of writing, this port is incomplete, but it has support for many features that are commonly used.
 - Run the tool via [Wine](https://winehq.org). This can be configured manually, or you can use an unofficial, community-maintained installer script such as [this one](https://github.com/YarTom/UndertaleModTool-linux-installer). **The Underminers team is not associated with these projects, so take care to ensure any scripts are safe before running them!**
+- For example, to run the `ExportAllSounds.csx` resource exporter [script](https://github.com/UnderminersTeam/UndertaleModTool/blob/master/SCRIPTS.md), extract *UntertaleModCli* into a new directory and, following the prompts, run:  
+  `./UndertaleModCli load -s "Scripts/Resource Exporters/ExportAllSounds.csx" "</path/to/game>/data.win"`
 
 # Downloads
 
