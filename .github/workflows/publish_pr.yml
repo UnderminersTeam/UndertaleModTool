@@ -54,21 +54,25 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        rid: [linux-x64, osx-arm64, osx-x64, win-x64]
         configuration: [Debug]
         bundled: [false]
+        target: [linux-x64, osx-arm64, osx-x64, win-x64]
         include:
-          - rid: linux-x64
+          - target: linux-x64
             os: ubuntu-latest
+            rid: linux-x64
             output: CLI-ubuntu-latest
-          - rid: osx-arm64
+          - target: osx-arm64
             os: macOS-latest
+            rid: osx-arm64
             output: CLI-macOS-latest
-          - rid: osx-x64
+          - target: osx-x64
             os: macOS-latest
+            rid: osx-x64
             output: CLI-macOS-latest-x86
-          - rid: win-x64
+          - target: win-x64
             os: windows-latest
+            rid: win-x64
             output: CLI-windows-latest
 
     runs-on: ${{ matrix.os }}
