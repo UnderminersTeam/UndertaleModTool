@@ -19,6 +19,7 @@ using UndertaleModLib.Scripting;
 using ImageMagick;
 
 EnsureDataLoaded();
+
 string folder = PromptChooseDirectory();
 if (folder is null)
 {
