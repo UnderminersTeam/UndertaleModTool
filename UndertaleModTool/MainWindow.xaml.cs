@@ -2130,6 +2130,11 @@ namespace UndertaleModTool
         {
             scriptDialog?.TryHide();
         }
+        public void CloseProgressBar()
+        {
+            scriptDialog?.TryClose();
+            scriptDialog = null;
+        }
 
         public void AddProgress(int amount)
         {
@@ -2240,53 +2245,52 @@ namespace UndertaleModTool
         {
             UndertaleCode code = Data.Code.ByName(name);
 
-            if (code is not null)
+            if (code is null)
             {
-                Focus();
-
-                if (Selected == code)
+                this.ShowError($"Can't find code entry \"{name}\".\n(probably, different game data was loaded)");
+                return;
+            }
+            
+            Focus();
+            if (Selected == code)
+            {
+                var codeEditor = FindVisualChild<UndertaleCodeEditor>(DataEditor);
+                if (codeEditor is null)
                 {
-                    var codeEditor = FindVisualChild<UndertaleCodeEditor>(DataEditor);
-                    if (codeEditor is null)
-                    {
-                        Debug.WriteLine("Cannot select the code editor mode tab - the instance is not found.");
-                    }
-                    else
-                    {
-                        if (editorTab == UndertaleCodeEditor.CodeEditorTab.Decompiled
-                            && !codeEditor.DecompiledTab.IsSelected)
-                        {
-                            codeEditor.CodeModeTabs.SelectedItem = codeEditor.DecompiledTab;
-                        }
-                        else if (editorTab == UndertaleCodeEditor.CodeEditorTab.Disassembly
-                            && !codeEditor.DisassemblyTab.IsSelected)
-                        {
-                            codeEditor.CodeModeTabs.SelectedItem = codeEditor.DisassemblyTab;
-                        }
-
-                        var editor = editorTab == UndertaleCodeEditor.CodeEditorTab.Decompiled
-                                     ? codeEditor.DecompiledEditor : codeEditor.DisassemblyEditor;
-                        CurrentTab?.SaveTabContentState();
-                        UndertaleCodeEditor.ChangeLineNumber(lineNum, editor);
-                    }
+                    Debug.WriteLine("Cannot select the code editor mode tab - the instance is not found.");
                 }
                 else
                 {
-                    if (CurrentTab?.CurrentObject is UndertaleCode)
-                        CurrentTab.SaveTabContentState();
+                    if (editorTab == UndertaleCodeEditor.CodeEditorTab.Decompiled
+                        && !codeEditor.DecompiledTab.IsSelected)
+                    {
+                        codeEditor.CodeModeTabs.SelectedItem = codeEditor.DecompiledTab;
+                    }
+                    else if (editorTab == UndertaleCodeEditor.CodeEditorTab.Disassembly
+                        && !codeEditor.DisassemblyTab.IsSelected)
+                    {
+                        codeEditor.CodeModeTabs.SelectedItem = codeEditor.DisassemblyTab;
+                    }
 
-                    UndertaleCodeEditor.EditorTab = editorTab;
-                    UndertaleCodeEditor.ChangeLineNumber(lineNum, editorTab);
+                    var editor = editorTab == UndertaleCodeEditor.CodeEditorTab.Decompiled
+                                    ? codeEditor.DecompiledEditor : codeEditor.DisassemblyEditor;
+                    CurrentTab?.SaveTabContentState();
+                    UndertaleCodeEditor.ChangeLineNumber(lineNum, editor);
                 }
-
-                HighlightObject(code);
-                ChangeSelection(code, inNewTab);
             }
             else
             {
-                this.ShowError($"Can't find code entry \"{name}\".\n(probably, different game data was loaded)");
+                if (CurrentTab?.CurrentObject is UndertaleCode)
+                    CurrentTab.SaveTabContentState();
+
+                UndertaleCodeEditor.EditorTab = editorTab;
+                UndertaleCodeEditor.ChangeLineNumber(lineNum, editorTab);
             }
+
+            HighlightObject(code);
+            ChangeSelection(code, inNewTab);
         }
+        
 
         public void InitializeProgressDialog(string title, string msg)
         {
@@ -2302,13 +2306,14 @@ namespace UndertaleModTool
             ScriptExecutionSuccess = true;
             ScriptErrorMessage = "";
             ScriptErrorType = "";
+
             InitializeScriptDialog();
-            this.IsEnabled = false; // Prevent interaction while the script is running.
+            this.IsEnabled = false;   // Prevent interaction while the script is running.
 
             await RunScriptNow(path); // Runs the script now.
-            HideProgressBar(); // Hide the progress bar.
-            scriptDialog = null;
-            this.IsEnabled = true; // Allow interaction again.
+
+            CloseProgressBar();       // Closes the progress bar entirely.
+            this.IsEnabled = true;    // Allow interaction again.
         }
 
         private async Task RunScriptNow(string path)
@@ -3112,12 +3117,12 @@ result in loss of work.");
             // Try to get index
             int foundIndex = obj is UndertaleResource res ? Data.IndexOf(res, false) : -1;
 
-			// Determine ID
-			string idString;
+            // Determine ID
+            string idString;
             if (foundIndex == -2)
-			{	
+            {	
                 idString = "None";
-        	}
+            }
             else if (foundIndex == -1)
             {
                 idString = "N/A";
