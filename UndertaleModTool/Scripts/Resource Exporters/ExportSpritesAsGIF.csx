@@ -26,6 +26,8 @@ if (folder is null)
     return;
 }
 
+bool padded = ScriptQuestion("Export sprite GIFs with padding?");
+
 string filter = SimpleTextInput("Filter sprites", "String that the sprite names must start with (or leave blank to export all):", "", false);
 await ExtractSprites(folder, filter);
 
@@ -119,6 +121,9 @@ void ExtractSprite(UndertaleSprite sprite, string folder, TextureWorker worker)
     {
         return;
     }
-    gif.Optimize();
+    if (!padded)
+    {
+        gif.Optimize();
+    }
     gif.Write(Path.Join(folder, sprite.Name.Content + ".gif"));
 }
