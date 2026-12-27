@@ -376,14 +376,14 @@ namespace UndertaleModLib
         }
 
         /// <summary>
-        /// Returns the element (or <see langword="null"/>) of any resource type that has a specified <paramref name="name"/>.
+        /// Returns an element of any resource type that has a specified <paramref name="name"/>, or <see langword="null"/> if none is found.
         /// </summary>
         /// <remarks>
         /// This does a linear search, and will thus be slow if used many times. It's recommended to build lookup maps if many searches are required.
         /// </remarks>
         /// <param name="name">The name of the desired resource</param>
         /// <param name="ignoreCase">Whether to ignore casing while searching</param>
-        /// <returns>The <see cref="UndertaleNamedResource"/> or <see langword="null"/> if no element was found</returns>
+        /// <returns>The <see cref="UndertaleNamedResource"/>, or <see langword="null"/> if no element was found</returns>
         public UndertaleNamedResource ByName(string name, bool ignoreCase = false)
         {
             return
@@ -416,7 +416,7 @@ namespace UndertaleModLib
         /// <exception cref="KeyNotFoundException">if no element was found</exception>
         public UndertaleNamedResource RequireByName(string name, bool ignoreCase = false)
         {
-            if (ByName(name, ignoreCase) is { } result)
+            if (ByName(name, ignoreCase) is UndertaleNamedResource result)
             {
                 return result;
             }
@@ -467,20 +467,20 @@ namespace UndertaleModLib
         public int IndexOfName(string name, bool ignoreCase = false)
         {
             int res;
-            res = Sounds?.IndexOfName(name, ignoreCase) ?? -1; if (res != -1) return res;
-            res = Sprites?.IndexOfName(name, ignoreCase) ?? -1; if (res != -1) return res;
-            res = Backgrounds?.IndexOfName(name, ignoreCase) ?? -1; if (res != -1) return res;
-            res = Paths?.IndexOfName(name, ignoreCase) ?? -1; if (res != -1) return res;
-            res = Scripts?.IndexOfName(name, ignoreCase) ?? -1; if (res != -1) return res;
-            res = Fonts?.IndexOfName(name, ignoreCase) ?? -1; if (res != -1) return res;
-            res = GameObjects?.IndexOfName(name, ignoreCase) ?? -1; if (res != -1) return res;
-            res = Rooms?.IndexOfName(name, ignoreCase) ?? -1; if (res != -1) return res;
-            res = Extensions?.IndexOfName(name, ignoreCase) ?? -1; if (res != -1) return res;
-            res = Shaders?.IndexOfName(name, ignoreCase) ?? -1; if (res != -1) return res;
-            res = Timelines?.IndexOfName(name, ignoreCase) ?? -1; if (res != -1) return res;
+            res = Sounds?.IndexOfName(name, ignoreCase) ?? -1;          if (res != -1) return res;
+            res = Sprites?.IndexOfName(name, ignoreCase) ?? -1;         if (res != -1) return res;
+            res = Backgrounds?.IndexOfName(name, ignoreCase) ?? -1;     if (res != -1) return res;
+            res = Paths?.IndexOfName(name, ignoreCase) ?? -1;           if (res != -1) return res;
+            res = Scripts?.IndexOfName(name, ignoreCase) ?? -1;         if (res != -1) return res;
+            res = Fonts?.IndexOfName(name, ignoreCase) ?? -1;           if (res != -1) return res;
+            res = GameObjects?.IndexOfName(name, ignoreCase) ?? -1;     if (res != -1) return res;
+            res = Rooms?.IndexOfName(name, ignoreCase) ?? -1;           if (res != -1) return res;
+            res = Extensions?.IndexOfName(name, ignoreCase) ?? -1;      if (res != -1) return res;
+            res = Shaders?.IndexOfName(name, ignoreCase) ?? -1;         if (res != -1) return res;
+            res = Timelines?.IndexOfName(name, ignoreCase) ?? -1;       if (res != -1) return res;
             res = AnimationCurves?.IndexOfName(name, ignoreCase) ?? -1; if (res != -1) return res;
-            res = Sequences?.IndexOfName(name, ignoreCase) ?? -1; if (res != -1) return res;
-            res = AudioGroups?.IndexOfName(name, ignoreCase) ?? -1; if (res != -1) return res;
+            res = Sequences?.IndexOfName(name, ignoreCase) ?? -1;       if (res != -1) return res;
+            res = AudioGroups?.IndexOfName(name, ignoreCase) ?? -1;     if (res != -1) return res;
             return -1;
         }
 
@@ -528,7 +528,7 @@ namespace UndertaleModLib
         // Early Access: https://web.archive.org/web/20181002232646/http://store.yoyogames.com:80/downloads/gm-studio-ea/release-notes-studio.html
         private bool TestGMS1Version(uint stableBuild, uint betaBuild, bool allowGMS2 = false)
         {
-            if (allowGMS2 && !IsGameMaker2()) return false;
+            if (!allowGMS2 && IsGameMaker2()) return false;
             return IsVersionAtLeast(1, 0, 0, stableBuild) || (IsVersionAtLeast(1, 0, 0, betaBuild) && !IsVersionAtLeast(1, 0, 0, 1000));
         }
 

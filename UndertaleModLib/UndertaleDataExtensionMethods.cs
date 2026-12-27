@@ -12,9 +12,12 @@ namespace UndertaleModLib;
 public static class UndertaleDataExtensionMethods
 {
     /// <summary>
-    /// Returns the element (or <see langword="null"/>) in a <see cref="IList{T}"/> of
-    /// <see cref="UndertaleNamedResource"/>s that has a specified <paramref name="name"/>.
+    /// Returns an element in a <see cref="IList{T}"/> of  <see cref="UndertaleNamedResource"/>s 
+    /// that has a specified <paramref name="name"/>, or <see langword="null"/> if none is found.
     /// </summary>
+    /// <remarks>
+    /// This does a linear search, and will thus be slow if used many times. It's recommended to build lookup maps if many searches are required.
+    /// </remarks>
     /// <param name="list">The <see cref="IList{T}"/> of <see cref="UndertaleNamedResource"/>s to search in</param>
     /// <param name="name">The name of the <see cref="UndertaleNamedResource"/> to find</param>
     /// <param name="ignoreCase">Whether casing should be ignored for searching (ordinal)</param>
@@ -25,7 +28,7 @@ public static class UndertaleDataExtensionMethods
         StringComparison comparisonType = ignoreCase ? StringComparison.OrdinalIgnoreCase : StringComparison.Ordinal;
         foreach (T elem in list)
         {
-            if (elem?.Name?.Content is { } str && str.Equals(name, comparisonType))
+            if (elem?.Name?.Content is string str && str.Equals(name, comparisonType))
             {
                 return elem;
             }
@@ -36,6 +39,9 @@ public static class UndertaleDataExtensionMethods
     /// <summary>
     /// Returns the element in a <see cref="IList{T}"/> of <see cref="UndertaleNamedResource"/>s that has a specified <paramref name="name"/>.
     /// </summary>
+    /// <remarks>
+    /// This does a linear search, and will thus be slow if used many times. It's recommended to build lookup maps if many searches are required.
+    /// </remarks>
     /// <param name="list">The <see cref="IList{T}"/> of <see cref="UndertaleNamedResource"/>s to search in</param>
     /// <param name="name">The name of the <see cref="UndertaleNamedResource"/> to find</param>
     /// <param name="ignoreCase">Whether casing should be ignored for searching (ordinal)</param>
@@ -44,7 +50,7 @@ public static class UndertaleDataExtensionMethods
     /// <exception cref="KeyNotFoundException">if no element was found</exception>
     public static T RequireByName<T>(this IList<T> list, string name, bool ignoreCase = false) where T : UndertaleNamedResource
     {
-        if (ByName(list, name, ignoreCase) is { } result)
+        if (ByName(list, name, ignoreCase) is T result)
         {
             return result;
         }
@@ -58,9 +64,12 @@ public static class UndertaleDataExtensionMethods
 
 
     /// <summary>
-    /// Returns the index of an element (or -1) in a <see cref="IList{T}"/> of
-    /// <see cref="UndertaleNamedResource"/>s that has a specified <paramref name="name"/>.
+    /// Returns the index of an element in a <see cref="IList{T}"/> of <see cref="UndertaleNamedResource"/>s 
+    /// that has a specified <paramref name="name"/>, or -1 if none is found.
     /// </summary>
+    /// <remarks>
+    /// This does a linear search, and will thus be slow if used many times. It's recommended to build lookup maps if many searches are required.
+    /// </remarks>
     /// <param name="list">The <see cref="IList{T}"/> of <see cref="UndertaleNamedResource"/>s to search in</param>
     /// <param name="name">The name of the <see cref="UndertaleNamedResource"/> to find</param>
     /// <param name="ignoreCase">Whether casing should be ignored for searching</param>
@@ -72,7 +81,7 @@ public static class UndertaleDataExtensionMethods
 
         for (int i = 0; i < list.Count; i++)
         {
-            if (list[i]?.Name?.Content is { } s && s.Equals(name, comparisonType))
+            if (list[i]?.Name?.Content is string s && s.Equals(name, comparisonType))
             {
                 return i;
             }
@@ -85,6 +94,9 @@ public static class UndertaleDataExtensionMethods
     /// Returns the index of an element in a <see cref="IList{T}"/> of
     /// <see cref="UndertaleNamedResource"/>s that has a specified <paramref name="name"/>.
     /// </summary>
+    /// <remarks>
+    /// This does a linear search, and will thus be slow if used many times. It's recommended to build lookup maps if many searches are required.
+    /// </remarks>
     /// <param name="list">The <see cref="IList{T}"/> of <see cref="UndertaleNamedResource"/>s to search in</param>
     /// <param name="name">The name of the <see cref="UndertaleNamedResource"/> to find</param>
     /// <param name="ignoreCase">Whether casing should be ignored for searching</param>
@@ -110,6 +122,9 @@ public static class UndertaleDataExtensionMethods
     /// Returns the element or <see langword="null"/> in a <see cref="IList{T}"/> of
     /// <see cref="UndertaleNamedResource"/>s that has a specified <paramref name="name"/>.
     /// </summary>
+    /// <remarks>
+    /// This does a linear search, and will thus be slow if used many times. It's recommended to build lookup maps if many searches are required.
+    /// </remarks>
     /// <param name="list">The <see cref="IList{T}"/> of <see cref="UndertaleNamedResource"/>s to search in</param>
     /// <param name="name">The name of the <see cref="UndertaleNamedResource"/> to find</param>
     /// <param name="ignoreCase">Whether casing should be ignored for searching (ordinal)</param>
@@ -121,7 +136,7 @@ public static class UndertaleDataExtensionMethods
 
         foreach (T element in list)
         {
-            if (element?.Name?.Content is { } s && s.AsSpan().Equals(name, comparisonType))
+            if (element?.Name?.Content is string s && s.AsSpan().Equals(name, comparisonType))
             {
                 return element;
             }
@@ -134,6 +149,9 @@ public static class UndertaleDataExtensionMethods
     /// An extension method, that returns the index of an element in a <see cref="IList{T}"/> of <see cref="UndertaleNamedResource"/>s
     /// that has a specified <paramref name="name"/>.
     /// </summary>
+    /// <remarks>
+    /// This does a linear search, and will thus be slow if used many times. It's recommended to build lookup maps if many searches are required.
+    /// </remarks>
     /// <param name="list">The <see cref="IList{T}"/> of <see cref="UndertaleNamedResource"/>s to search in.</param>
     /// <param name="name">The name of the <see cref="UndertaleNamedResource"/> to find.</param>
     /// <param name="ignoreCase">Whether casing should be ignored for searching.</param>
@@ -145,7 +163,7 @@ public static class UndertaleDataExtensionMethods
 
         for (int i = 0; i < list.Count; i++)
         {
-            if (list[i]?.Name?.Content is { } s && s.AsSpan().Equals(name, comparisonType))
+            if (list[i]?.Name?.Content is string s && s.AsSpan().Equals(name, comparisonType))
             {
                 return i;
             }

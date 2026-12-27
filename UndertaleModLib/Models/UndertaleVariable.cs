@@ -78,12 +78,15 @@ public class UndertaleVariable : UndertaleNamedResource, ISearchable, IReference
         }
     }
 
+    /// <summary>
+    /// Calculates the stored instance type for a variable entry (i.e., <see cref="UndertaleVariable"/> itself).
+    /// </summary>
     public static InstanceType CalculateInstType(InstanceType inst, bool isBuiltin, UndertaleData data)
     {
         // Local variables are defined distinctly
         if (inst == InstanceType.Local)
         {
-            throw new InvalidOperationException("Use DefineLocal instead");
+            throw new InvalidOperationException("Use IList<UndertaleVariable>.DefineLocal instead");
         }
 
         // Handle builtin variables always using "self"

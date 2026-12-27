@@ -68,7 +68,7 @@ UndertaleFunction DefineFunc(string name)
 
 // Define script functions so that we can use them in bytecode
 // Actual implementations come later
-UndertaleFunction func = Data.Functions.RequireByName("__scr_eventrun__"), endFunc, getInteractFunc, setInteractFunc;
+UndertaleFunction func = Data.Functions.ByName("__scr_eventrun__"), endFunc, getInteractFunc, setInteractFunc;
 UndertaleString eventStr, getInteractStr, setInteractStr;
 if (func == null)
 {
